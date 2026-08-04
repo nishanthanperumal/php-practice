@@ -14,7 +14,6 @@
 /src/utils/            @backend-team
 
 # DevOps / CI / infra
-/.github/              @devops-team
 /Makefile              @devops-team
 /.husky/               @devops-team
 

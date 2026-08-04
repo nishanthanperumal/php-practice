@@ -1,0 +1,26 @@
+#!/bin/sh
+
+echo "Running pre-push governance validation..."
+
+echo "➡️ Running security checks..."
+npm run security-check
+
+
+if [ $? -ne 0 ]; then
+    echo "Security validation failed. Push blocked."
+    exit 1
+fi
+
+
+echo "➡️ Running production build validation..."
+npm run build
+
+
+if [ $? -ne 0 ]; then
+    echo "Build validation failed. Push blocked."
+    exit 1
+fi
+
+
+echo "All governance checks passed."
+echo "Code approved for push."

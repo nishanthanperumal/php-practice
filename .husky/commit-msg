@@ -1,0 +1,17 @@
+#!/bin/sh
+
+echo "Validating commit message..."
+
+npx commitlint --edit "$1"
+
+if [ $? -ne 0 ]; then
+  echo "Invalid commit message format."
+  echo "Expected format:"
+  echo "type: description"
+  echo "Examples:"
+  echo "feat: add user authentication"
+  echo "fix: resolve login issue"
+  exit 1
+fi
+
+echo "Commit message approved."

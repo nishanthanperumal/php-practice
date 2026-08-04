@@ -1,25 +1,19 @@
-# CLAUDE.md
+# CLAUDE.md - Rules for Claude Code
 
-Project-specific instructions for Claude when working in this repository.
+## Build and Development Commands
+- Install: `npm install`
+- Run Local Server: `npm run dev`
+- Run Typecheck: `npm run typecheck`
+- Execute Tests: `npm test`
+- Auto-Format Code: `npm run format`
 
-## Project Context
+## Coding Conventions
+- **Language**: Strictly TypeScript; enforce explicit return types for all public API functions.
+- **State Management**: Use Zustand; do not introduce Redux.
+- **Component Style**: Tailwind CSS utility classes only; do not create CSS modules.
+- **Error Handling**: Wrap external fetch boundaries in try/catch blocks; log cleanly to console.error.
 
-This is a small demo Node.js project (`src/index.js`, `src/utils/math.js`) used to teach the concept of
-"essential repository files" in a presentation. Code changes should stay simple and readable — they exist to
-be _shown_, not to be production infrastructure.
-
-## Engineering Guidelines for Claude
-
-- Use CommonJS (`require`/`module.exports`), matching the rest of `src/`.
-- Follow the ESLint rules in `.eslintrc.json` and Prettier rules in `.prettierrc.json` — run `npm run lint:fix`
-  and `npm run format` after making changes.
-- Add or update a Jest test in `tests/` for any new function in `src/`.
-- Use Conventional Commit messages (`feat:`, `fix:`, `docs:`, etc.) — this is enforced by Husky's `commit-msg`
-  hook via Commitlint.
-- Never commit real secrets — only ever edit `.env.example`, not `.env`.
-- Update `CHANGELOG.md` for any user-facing change.
-
-## Do Not
-
-- Do not remove the Husky hooks in `.husky/`.
-- Do not add heavy dependencies for what should be a minimal teaching example.
+## System Guardrails & Boundaries
+- **NEVER** modify or refactor the database migration files under `/prisma/migrations/`.
+- **NEVER** expose raw string hardcoded API keys; always source from process.env.
+- **ALWAYS** run `npm run typecheck` and `npm run format` before signaling that a task is complete.
