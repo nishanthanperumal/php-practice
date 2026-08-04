@@ -1,0 +1,37 @@
+# files Git should NOT track
+
+
+# Dependency folders
+node_modules/
+
+# Environment files with secrets
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build output
+dist/
+build/
+coverage/
+
+# OS-specific junk
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Root-only example: only ignores /config/app.json at repo root
+/config/app.json
+
+# ** matches a folder at ANY depth
+**/temp/
+
+# Exception pattern: keep this one log file even though *.log is ignored above
+!important.log

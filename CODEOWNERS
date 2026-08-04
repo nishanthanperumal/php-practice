@@ -1,0 +1,26 @@
+# CODEOWNERS
+# Automatically requests reviews from the right people when a PR touches these paths.
+# Syntax: <path-pattern>  <owner(s)>
+
+# Default owners for everything (fallback)
+*                      @maintainers-team
+
+# Frontend
+/src/ui/               @frontend-team
+*.jsx                  @frontend-team
+
+# Backend / core logic
+/src/                  @backend-team
+/src/utils/            @backend-team
+
+# DevOps / CI / infra
+/.github/              @devops-team
+/Makefile              @devops-team
+/.husky/               @devops-team
+
+# Documentation
+*.md                   @docs-team
+
+# Security-sensitive files require security team sign-off
+/SECURITY.md           @security-team
+/.env.example           @security-team

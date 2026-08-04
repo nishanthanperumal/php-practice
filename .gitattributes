@@ -1,0 +1,19 @@
+# how Git should HANDLE tracked files
+
+# Treat all JS as text so diffs/merges work correctly
+*.js text
+
+# Force LF line endings for shell scripts regardless of OS
+*.sh text eol=lf
+
+# Treat images as binary (no text diff/merge attempts)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+
+# Keep our version during merge conflicts for generated lock-like files
+*.generated.json merge=ours
+
+# Tell GitHub linguist to exclude generated files from language stats
+*.generated.js linguist-generated
