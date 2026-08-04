@@ -1,1 +1,32 @@
+#!/bin/sh
+
+echo "Governance Check: Pre-Commit Validation Started"
+
+echo ""
+echo "Running Lint Validation..."
+
+npm run lint
+
+if [ $? -ne 0 ]; then
+    echo ""
+    echo "Lint validation failed"
+    echo "Commit blocked by governance policy"
+    exit 1
+fi
+
+
+echo ""
+echo "Running Unit Tests..."
+
 npm test
+
+if [ $? -ne 0 ]; then
+    echo ""
+    echo "Unit tests failed"
+    echo "Commit blocked by governance policy"
+    exit 1
+fi
+
+
+echo ""
+echo "All Pre-Commit Governance Checks Passed"

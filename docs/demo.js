@@ -1,6 +1,7 @@
-function add(a, b) {
+// function add(a, b) {
 
-  const unusedValue = 100;
+//   const unusedValue = 100;
 
-  return a + b;
-}
+
+//   return a + b;
+// }
